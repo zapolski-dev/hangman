@@ -30,12 +30,14 @@ public class SecretWord {
         return !getCensoredWord().contains("_");
     }
 
-    public void guessLetter(Character letter) {
+    public boolean guessLetter(Character letter) {
         if (letter == null || !Character.isLetter(letter)) {
             throw new IllegalArgumentException("Invalid letter");
         }
         if (word.contains(letter.toString().toUpperCase())) {
             openLetters.add(Character.toUpperCase(letter));
+            return true;
         }
+        return false;
     }
 }

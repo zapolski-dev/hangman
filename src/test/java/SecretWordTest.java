@@ -98,4 +98,16 @@ public class SecretWordTest {
             word.guessLetter(null);
         });
     }
+
+    @Test
+    void guessLetter_shouldReturnTrueIfLetterInWord() {
+        assertTrue(word.guessLetter('A'));
+        assertEquals("_A_A", word.getCensoredWord());
+    }
+
+    @Test
+    void guessLetter_shouldReturnFalseIfLetterNotInWord() {
+        assertFalse(word.guessLetter('X'));
+        assertEquals("____", word.getCensoredWord());
+    }
 }
