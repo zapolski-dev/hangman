@@ -17,9 +17,9 @@ public class Game {
         mistakesCount = 0;
     }
 
-    public void makeGuess(char letter) {
+    public boolean makeGuess(char letter) {
         if (isGameOver() || usedLetters.contains(letter)) {
-            return;
+            return false;
         }
 
         if (!Character.isLetter(letter)) {
@@ -31,6 +31,7 @@ public class Game {
         if (!secretWord.guessLetter(letter)) {
             mistakesCount++;
         }
+        return true;
     }
 
     public boolean isWon() {

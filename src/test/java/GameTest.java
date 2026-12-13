@@ -203,4 +203,35 @@ public class GameTest {
         game.makeGuess('A');
         assertEquals("_A_A", game.getCensoredWord());
     }
+
+    @Test
+    void makeGuess_shouldReturnTrueWhenLetterIsCorrect() {
+        assertTrue(game.makeGuess('A'));
+        assertTrue(game.getUsedLetters().contains('A'));
+        assertEquals("_A_A", game.getCensoredWord());
+    }
+
+    @Test
+    void makeGuess_shouldReturnTrueWhenLetterIsIncorrect() {
+        assertTrue(game.makeGuess('B'));
+        assertTrue(game.getUsedLetters().contains('B'));
+        assertEquals("____", game.getCensoredWord());
+        assertEquals(1, game.getMistakesCount());
+    }
+
+    @Test
+    void makeGuess_shouldReturnFalseWhenLetterIsAlreadyUsed() {
+        assertTrue(game.makeGuess('A'));
+        assertFalse(game.makeGuess('A'));
+        assertEquals(0, game.getMistakesCount());
+        assertEquals(1, game.getUsedLetters().size());
+    }
+
+    @Test
+    void makeGuess_shouldReturnFalseWhenGameIsOver() {
+        assertTrue(game.makeGuess('J'));
+        assertTrue(game.makeGuess('V'));
+        assertTrue(game.makeGuess('A'));
+        assertFalse(game.makeGuess('B'));
+    }
 }
